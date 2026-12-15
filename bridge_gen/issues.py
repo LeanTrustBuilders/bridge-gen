@@ -41,6 +41,13 @@ rewriting with the lower bridges, splitting the structure) did not close the goa
 ```
 
 which is `∀ args, {goal.old} args = {goal.of} args` (for a theorem, the equality of the two statements)."""
+    characterize = "" if goal.relation == "up-to" else f"""
+**Or characterize the definition,** when what it is meant to be is easier to say than why its two versions \
+agree: a theorem `∀ args x, x = {goal.of} args ↔ P x args` in \
+[mathlib-catalogue](https://github.com/LeanTrustBuilders/mathlib-catalogue), with `@[characterization]`, proved \
+on both versions with the same property `P`. It carries the same reviews, and needs no old version of the \
+definition.
+"""
     return f"""{what}
 
 **To contribute a bridge**, append to `{module_path}`
@@ -57,7 +64,7 @@ Lean's standard axioms only, and it adds nothing but `@[bridge]` or `@[bridge_re
 `set_option`, no new definitions). If the two versions differ, prove `¬ _root_.{goal.goal}` with \
 `@[bridge_refuted]` instead. Reviews of what rests on `{goal.of}` can then be carried to the new \
 version, through bridges proved with this one.
-
+{characterize}
 <!-- bridge-goal: {goal.goal} -->"""
 
 

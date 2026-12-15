@@ -76,7 +76,9 @@ bridge-gen issues --dataset <dir> --repo LeanTrustBuilders/mathlib-bridges
 existing bridges modules, without `set_option`, `sorry`, definitions or anything else that changes
 the environment. **`axioms`** checks, in the built workspace, that every bridge and refutation rests
 on Lean's standard axioms only. **`issues`** files each goal a bridges dataset leaves open as an issue
-labelled `open bridge`, with the theorem to prove, and closes those settled or gone.
+labelled `open bridge`, with the theorem to prove, and closes those settled or gone. An issue also says how
+to characterize the definition in [mathlib-catalogue](https://github.com/LeanTrustBuilders/mathlib-catalogue)
+instead, which carries the same reviews.
 
 A workspace runs its tool with a `LEAN_PATH` of its build directories, which leaves a working copy
 untouched, or under `lake env` (`--old-lake`, `--new-lake`).
